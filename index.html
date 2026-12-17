@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Nafew AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ padding:22px;
+ background:#17243a;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+ color:#58d6ff;
+}
+.sub{text-align:center;color:#aaa;padding:8px}
+#chat{
+ height:65vh;
+ overflow-y:auto;
+ padding:15px;
+}
+.msg{
+ padding:13px;
+ margin:12px 0;
+ border-radius:14px;
+ max-width:85%;
+ line-height:1.5;
+}
+.bot{background:#243650}
+.user{background:#087e9b;margin-left:auto}
+.controls{
+ position:fixed;
+ bottom:0;
+ width:100%;
+ background:#17243a;
+ padding:12px;
+ display:flex;
+ gap:8px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border-radius:12px;
+ border:0;
+ font-size:16px;
+}
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px;
+ background:#08a6c8;
+ color:white;
+ font-size:16px;
+}
+</style>
+</head>
+<body>
+<header>✦ Al Nafew AI</header>
+<div class="sub">Your Personal AI Assistant</div>
+
+<div id="chat">
+ <div class="msg bot">
+  আসসালামু আলাইকুম! ❤️<br>
+  আমি Al Nafew AI। আমাকে কীভাবে সাহায্য করতে বলবে?
+ </div>
+</div>
+
+<div class="controls">
+ <input id="message" placeholder="এখানে লিখুন...">
+ <button onclick="send()">➤</button>
+</div>
+
+<script>
+function send(){
+ const input=document.getElementById("message");
+ const chat=document.getElementById("chat");
+ const text=input.value.trim();
+ if(!text)return;
+
+ chat.innerHTML +=
+ '<div class="msg user"></div>';
+ chat.lastElementChild.textContent=text;
+
+ const reply=document.createElement("div");
+ reply.className="msg bot";
+ reply.textContent="তোমার কথা বুঝেছি! আসল AI সংযোগ পরবর্তী ধাপে যুক্ত করব।";
+ chat.appendChild(reply);
+
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
